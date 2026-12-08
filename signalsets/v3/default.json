@@ -332,6 +332,26 @@
   "signals": [
     {"id": "CT5_FUEL_INJECTION_C1", "path": "Fuel", "fmt": { "len": 16, "max": 65.535, "mul": 10, "div": 10000, "unit": "milliseconds" }, "name": "Fuel injection, cylinder 1"}
   ]},
+{ "hdr": "DA11", "rax": "2AF111", "pri": "14", "fcm1": true, "dbg": true, "cmd": {"22": "20AD"}, "freq": 1,
+  "signals": [
+    {"id": "CT5_2500_FUEL_INJ_CYL_2", "path": "Fuel", "fmt": { "len": 16, "max": 6.55, "div": 10000, "unit": "milliseconds" }, "name": "Fuel injection, cylinder 2"}
+  ]},
+{ "hdr": "DA11", "rax": "2AF111", "pri": "14", "fcm1": true, "dbg": true, "cmd": {"22": "20AE"}, "freq": 1,
+  "signals": [
+    {"id": "CT5_2500_FUEL_INJ_CYL_3", "path": "Fuel", "fmt": { "len": 16, "max": 6.55, "div": 10000, "unit": "milliseconds" }, "name": "Fuel injection, cylinder 3"}
+  ]},
+{ "hdr": "DA11", "rax": "2AF111", "pri": "14", "fcm1": true, "dbg": true, "cmd": {"22": "20AF"}, "freq": 1,
+  "signals": [
+    {"id": "CT5_2500_FUEL_INJ_CYL_4", "path": "Fuel", "fmt": { "len": 16, "max": 6.55, "div": 10000, "unit": "milliseconds" }, "name": "Fuel injection, cylinder 4"}
+  ]},
+{ "hdr": "DA11", "rax": "2AF111", "pri": "14", "fcm1": true, "dbg": true, "cmd": {"22": "20B0"}, "freq": 1,
+  "signals": [
+    {"id": "CT5_2500_FUEL_INJ_CYL_5", "path": "Fuel", "fmt": { "len": 16, "max": 6.55, "div": 10000, "unit": "milliseconds" }, "name": "Fuel injection, cylinder 5"}
+  ]},
+{ "hdr": "DA11", "rax": "2AF111", "pri": "14", "fcm1": true, "dbg": true, "cmd": {"22": "20B1"}, "freq": 1,
+  "signals": [
+    {"id": "CT5_2500_FUEL_INJ_CYL_6", "path": "Fuel", "fmt": { "len": 16, "max": 6.55, "div": 10000, "unit": "milliseconds" }, "name": "Fuel injection, cylinder 6"}
+  ]},
 { "hdr": "DA11", "rax": "2AF111", "pri": "14", "fcm1": true, "dbg": true, "cmd": {"22": "20B3"}, "freq": 1,
   "signals": [
     {"id": "CT5_FUEL_INJECTION_C8", "path": "Fuel", "fmt": { "len": 16, "max": 65.535, "mul": 10, "div": 10000, "unit": "milliseconds" }, "name": "Fuel injection, cylinder 8"}
@@ -391,6 +411,10 @@
 { "hdr": "DA11", "rax": "2AF111", "pri": "14", "fcm1": true, "dbg": true, "cmd": {"22": "36A7"}, "freq": 30,
   "signals": [
     {"id": "CT5_AIRFILT_LIFE", "path": "Engine", "fmt": { "len": 8, "max": 100, "unit": "percent" }, "name": "Air filter life remaining"}
+  ]},
+{ "hdr": "DA11", "rax": "2AF111", "pri": "14", "fcm1": true, "dbg": true, "cmd": {"22": "37A7"}, "freq": 1,
+  "signals": [
+    {"id": "CT5_EOP_DES", "path": "Engine", "fmt": { "len": 8, "max": 1020, "mul": 4, "unit": "kilopascal" }, "name": "Engine oil pressure, desired"}
   ]},
 { "hdr": "DA11", "rax": "2AF111", "pri": "14", "fcm1": true, "dbg": true, "cmd": {"22": "3812"}, "freq": 1,
   "signals": [
@@ -493,6 +517,14 @@
 { "hdr": "DA40", "rax": "40", "dbg": true, "cmd": {"22": "4008"}, "freq": 3600,
   "signals": [
     {"id": "CT5_TID_RL", "path": "Tires", "fmt": { "len": 32, "max": 4294967295, "unit": "hex" }, "name": "Rear left tire sensor ID"}
+  ]},
+{ "hdr": "DA40", "rax": "40", "dbg": true, "cmd": {"22": "4149"}, "freq": 5,
+  "signals": [
+    {"id": "CT5_EVSE_PILOT_C", "path": "Battery", "fmt": { "len": 16, "max": 100, "div": 10, "unit": "amps" }, "name": "Charge station pilot current", "description": "Matches the J1772 pilot-advertised AC current limit with the car awake: 38.8 A on a 9.2 kW EVSE while plugged, snapping to a 10.0 A default when unplugged. During an unattended overnight AC charge it read 16.0 A and later 9.6 A while charging at about 7.9 kW DC (roughly 9.4 kW AC, about 39 A at 240 V, more than either reading allows), so in that low-power wake mode it does not track the pilot. Layout and readings from the LYRIQ."}
+  ]},
+{ "hdr": "DA40", "rax": "40", "dbg": true, "cmd": {"22": "448F"}, "freq": 30,
+  "signals": [
+    {"id": "CT5_ODO_40", "path": "Trips", "fmt": { "len": 32, "max": 671088, "div": 64, "unit": "kilometers" }, "name": "Odometer", "description": "u32/64 km. Verified against the dash to the mile (2,031,186/64 = 31,737 km = 19,720 mi). 22415B returns the same register. Layout and readings from the LYRIQ."}
   ]},
 { "hdr": "DA40", "rax": "40", "dbg": true, "cmd": {"22": "5005"}, "freq": 15,
   "signals": [
